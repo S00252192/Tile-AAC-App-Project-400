@@ -2,11 +2,14 @@ import { Image, Pressable, Text } from 'react-native';
 import * as Speech from 'expo-speech';
 import { TileShape, tileColours, TileStyles } from '../types/tile';
 
-export default function Tile({ tile }: { tile: TileShape }) {
+export default function Tile({ tile, onPress }: { tile: TileShape; onPress?: () => void }) {
   return (
     <Pressable
       style={[TileStyles.tile, { backgroundColor: tileColours[tile.category] }]}
-      onPress={() => Speech.speak(tile.word)}>
+      onPress={() => {
+        Speech.speak(tile.word);
+        onPress?.();
+      }}>
       <Image
         source={tile.image}
         style={TileStyles.image}
