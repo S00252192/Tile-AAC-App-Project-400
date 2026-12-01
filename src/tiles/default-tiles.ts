@@ -1,4 +1,4 @@
-import { TileShape } from '../types/tile';
+import { TileShape } from '@/types/tile';
 
 export const defaultTiles: TileShape[] = [
   { word: 'mum', image: require('../../assets/tile_images/mum.png'), category: 'people' },

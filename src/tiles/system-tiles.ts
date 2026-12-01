@@ -1,4 +1,4 @@
-import { TileShape } from '../types/tile';
+import { TileShape } from '@/types/tile';
 
 export const systemTiles: TileShape[] = [
   { word: 'microphone', image: require('../../assets/tile_images/microphone.png'), category: 'system' },

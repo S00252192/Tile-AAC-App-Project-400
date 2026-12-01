@@ -1,6 +1,6 @@
 import { Image, Pressable, Text } from 'react-native';
 import * as Speech from 'expo-speech';
-import { TileShape, tileColours, TileStyles } from '../types/tile';
+import { TileShape, tileColours, TileStyles } from '@/types/tile';
 
 export default function Tile({ tile, onPress }: { tile: TileShape; onPress?: () => void }) {
   return (

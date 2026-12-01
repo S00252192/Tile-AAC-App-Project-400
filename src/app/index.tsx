@@ -1,5 +1,5 @@
-import TilesWordsBar from "@/components/home/tiles_words_bar";
-import Tiles from "../components/home/all_tiles";
+import SentenceStrip from "@/components/home/sentence-strip";
+import TileGrid from "@/components/home/tile-grid";
 import { View } from "react-native";
 import { useState } from "react";
 import { TileShape } from "@/types/tile";
@@ -9,9 +9,9 @@ export default function HomeScreen() {
 
   return (
     <View>
-      <TilesWordsBar sentence={currentSentence} onSpoken={() => setCurrentSentence([])} />
+      <SentenceStrip sentence={currentSentence} onSpoken={() => setCurrentSentence([])} />
       <View style={{ height: 2, backgroundColor: "black", alignSelf: "stretch", marginVertical: 10 }} />
-      <Tiles onTilePress={(tile) => setCurrentSentence(prev => [...prev, tile])} />
+      <TileGrid onTilePress={(tile) => setCurrentSentence(prev => [...prev, tile])} />
     </View>
   );
 }

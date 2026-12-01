@@ -1,6 +1,6 @@
 import { Image, Pressable, Text } from 'react-native';
 import * as Speech from 'expo-speech';
-import { TileShape, tileColours, TileStyles } from '../types/tile';
+import { TileShape, tileColours, TileStyles } from '@/types/tile';
 
 export default function MicrophoneTile({ tile, sentence, onSpoken }: { tile: TileShape; sentence: TileShape[]; onSpoken: () => void }) {
   return (

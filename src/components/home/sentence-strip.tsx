@@ -1,10 +1,10 @@
 import { View } from "react-native";
-import { TileShape, TileStyles } from "../../types/tile";
-import Tile from "../tile";
-import { systemTiles } from "../../tiles/system_tiles";
-import MicrophoneTile from "../microphone_tile";
+import { TileShape, TileStyles } from "@/types/tile";
+import Tile from "@/components/tile";
+import { systemTiles } from "@/tiles/system-tiles";
+import MicrophoneTile from "@/components/microphone-tile";
 
-export default function TilesWordsBar({ sentence, onSpoken }: { sentence: TileShape[]; onSpoken: () => void }) {
+export default function SentenceStrip({ sentence, onSpoken }: { sentence: TileShape[]; onSpoken: () => void }) {
   return (
     <View style={[TileStyles.grid, { minHeight: TileStyles.tile.height }]}>
       {sentence.map((tile, index) => (
