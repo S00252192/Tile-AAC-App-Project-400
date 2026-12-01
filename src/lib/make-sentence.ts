@@ -1,4 +1,4 @@
-export async function makeSentence(tiles: string[]): Promise<string> {
+export async function promptClaude(tiles: string[], prompt: string): Promise<string> {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: {
@@ -10,7 +10,7 @@ export async function makeSentence(tiles: string[]): Promise<string> {
     body: JSON.stringify({
       model: "claude-haiku-5-5",
       max_tokens: 200,
-      system: "Turn these AAC tiles into a grammatically correct sentence. The tiles aren't guaranteed to be in the right order. Most tiles should be used. Only leave a tile out if that fixes the grammar or you believe the tile was used by mistake. Reply with the sentence only.",
+      system: prompt,
       messages: [{ role: "user", content: `Tiles: ${tiles.join(", ")}` }],
     }),
   });
