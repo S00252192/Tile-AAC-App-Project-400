@@ -9,7 +9,7 @@ export default function HomeScreen() {
 
   return (
     <View>
-      <TilesWordsBar sentence={currentSentence} />
+      <TilesWordsBar sentence={currentSentence} onSpoken={() => setCurrentSentence([])} />
       <View style={{ height: 2, backgroundColor: "black", alignSelf: "stretch", marginVertical: 10 }} />
       <Tiles onTilePress={(tile) => setCurrentSentence(prev => [...prev, tile])} />
     </View>
