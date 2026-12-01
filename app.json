@@ -3,7 +3,7 @@
     "name": "project400",
     "slug": "project400",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "project400",
     "userInterfaceStyle": "automatic",
