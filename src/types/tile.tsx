@@ -1,3 +1,5 @@
+import { StyleSheet } from 'react-native';
+
 export type TileShape = {
     word: string;
     image: number;
@@ -16,3 +18,10 @@ export const tileColours: Record<TileCategory, string> = {
   settings: 'gray',
   other: 'blue',
 };
+
+export const TileStyles = StyleSheet.create({
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  tile: { width: 120, height: 120, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderRadius: 8 },
+  image: { width: 80, height: 80 },
+  label: { fontSize: 18 },
+});
