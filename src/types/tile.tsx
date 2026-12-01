@@ -6,7 +6,7 @@ export type TileShape = {
     category: TileCategory;
 };
 
-export type TileCategory = 'people' | 'question' | 'action' | 'place' | 'food' | 'item' | 'settings' | 'other';
+export type TileCategory = 'people' | 'question' | 'action' | 'place' | 'food' | 'item' | 'system' | 'other';
 
 export const tileColours: Record<TileCategory, string> = {
   question: 'red',
@@ -15,7 +15,7 @@ export const tileColours: Record<TileCategory, string> = {
   place: 'orange',
   people: 'pink',
   item: 'purple',
-  settings: 'gray',
+  system: 'gray',
   other: 'blue',
 };
 

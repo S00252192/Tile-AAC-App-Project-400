@@ -12,6 +12,4 @@ export const defaultTiles: TileShape[] = [
   { word: 'kitchen', image: require('../../assets/tile_images/kitchen.png'), category: 'place' },
   { word: 'playground', image: require('../../assets/tile_images/playground.png'), category: 'place' },
   { word: 'football', image: require('../../assets/tile_images/football.png'), category: 'item' },
-  { word: 'settings', image: require('../../assets/tile_images/settings.png'), category: 'settings' },
-
 ];
