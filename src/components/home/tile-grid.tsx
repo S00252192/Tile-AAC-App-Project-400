@@ -1,4 +1,4 @@
-import { View } from "react-native";
+import { ScrollView } from "react-native";
 import { defaultTiles } from "@/tiles/default-tiles";
 import { TileCategory, tileColours, TileShape, TileStyles } from "@/types/tile";
 import Tile from "@/components/tile";
@@ -11,10 +11,10 @@ const sortedTiles = categories.flatMap((category) =>
 
 export default function TileGrid({ onTilePress }: { onTilePress: (tile: TileShape) => void }) {
   return (
-    <View style={TileStyles.grid}>
+    <ScrollView contentContainerStyle={TileStyles.grid}>
       {sortedTiles.map((tile) => (
         <Tile key={tile.word} tile={tile} onPress={() => onTilePress(tile)} />
       ))}
-    </View>
+    </ScrollView>
   );
 }
