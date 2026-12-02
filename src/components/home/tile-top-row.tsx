@@ -7,14 +7,16 @@ import { View } from "react-native";
 export default function SentenceStrip({
   sentence,
   onSpoken,
+  onRemove,
 }: {
   sentence: TileShape[];
   onSpoken: () => void;
+  onRemove: (index: number) => void;
 }) {
   return (
     <View style={[TileStyles.grid, { minHeight: TileStyles.tile.height }]}>
       {sentence.map((tile, index) => (
-        <Tile key={index} tile={tile} />
+        <Tile key={index} tile={tile} inTopRow onPress={() => onRemove(index)} />
       ))}
       <View style={{ marginLeft: "auto" }}>
         <MicrophoneTile
