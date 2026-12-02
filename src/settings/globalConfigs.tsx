@@ -1,1 +1,3 @@
-export const oneWordAtATime = true;
+export const globalConfigs = {
+  oneWordAtATime: true,
+};

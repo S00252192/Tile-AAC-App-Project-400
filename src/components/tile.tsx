@@ -1,7 +1,7 @@
 import { Image, Pressable, Text } from 'react-native';
 import * as Speech from 'expo-speech';
 import { TileShape, tileColours, TileStyles } from '@/types/tile';
-import { oneWordAtATime } from '@/settings/globalConfigs';
+import { globalConfigs } from '@/settings/globalConfigs';
 
 export default function Tile({
   tile,
@@ -16,7 +16,7 @@ export default function Tile({
     <Pressable
       style={[TileStyles.tile, { backgroundColor: tileColours[tile.category] }]}
       onPress={() => {
-        if (!inTopRow && oneWordAtATime) {
+        if (!inTopRow && globalConfigs.oneWordAtATime) {
           Speech.speak(tile.word);
         }
         onPress?.();
