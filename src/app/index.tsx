@@ -20,7 +20,7 @@ export default function HomeScreen() {
       <View style={{ height: 2, backgroundColor: 'black', alignSelf: 'stretch' }} />
       <TileGrid onTilePress={(tile) => setCurrentSentence((prev) => [...prev, tile])} />
 
-      // This is a temporary solution to allow users to toggle the "One Word At A Time" mode.
+      {/* This is a temporary solution to allow users to toggle the "One Word At A Time" mode. */}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 8 }}>
         <Switch
           value={oneWordAtATime}

@@ -21,15 +21,16 @@ export const tileColours: Record<TileCategory, string> = {
 };
 
 export const TileStyles = StyleSheet.create({
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap' },
   tile: {
-    width: 120,
-    height: 120,
+    width: 100,
+    height: 100,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
     borderRadius: 8,
+    margin: 8,
   },
-  image: { width: 80, height: 80 },
-  label: { fontSize: 18 },
+  image: { width: 60, height: 60 },
+  label: { fontSize: 16 },
 });
