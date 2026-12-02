@@ -1,8 +1,8 @@
-import MicrophoneTile from "@/components/microphone-tile";
-import Tile from "@/components/tile";
-import { systemTiles } from "@/settings/tiles/system-tiles";
-import { TileShape, TileStyles } from "@/types/tile";
-import { View } from "react-native";
+import MicrophoneTile from '@/components/microphone-tile';
+import Tile from '@/components/tile';
+import { systemTiles } from '@/settings/tiles/system-tiles';
+import { TileShape, TileStyles } from '@/types/tile';
+import { View } from 'react-native';
 
 export default function SentenceStrip({
   sentence,
@@ -18,12 +18,8 @@ export default function SentenceStrip({
       {sentence.map((tile, index) => (
         <Tile key={index} tile={tile} inTopRow onPress={() => onRemove(index)} />
       ))}
-      <View style={{ marginLeft: "auto" }}>
-        <MicrophoneTile
-          tile={systemTiles[0]}
-          sentence={sentence}
-          onSpoken={onSpoken}
-        />
+      <View style={{ marginLeft: 'auto' }}>
+        <MicrophoneTile tile={systemTiles[0]} sentence={sentence} onSpoken={onSpoken} />
       </View>
     </View>
   );

@@ -20,12 +20,9 @@ export default function Tile({
           Speech.speak(tile.word);
         }
         onPress?.();
-      }}>
-      <Image
-        source={tile.image}
-        style={TileStyles.image}
-        resizeMode="contain"
-      />
+      }}
+    >
+      <Image source={tile.image} style={TileStyles.image} resizeMode="contain" />
       <Text style={TileStyles.label}>{tile.word}</Text>
     </Pressable>
   );
