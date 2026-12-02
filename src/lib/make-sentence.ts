@@ -15,6 +15,14 @@ export async function promptClaude(tiles: string[], prompt: string): Promise<str
     }),
   });
   const data = await res.json();
-  if (!res.ok) throw new Error(data.error.message);
-  return data.content[0].text;
+  if (!res.ok) {
+    throw new Error(data.error?.message ?? res.statusText);
+  }
+
+  const textBlock = data.content?.find((block: { type: string }) => block.type === 'text');
+  if (!textBlock) {
+    throw new Error(`No text in Claude reply: ${JSON.stringify(data)}`);
+  }
+
+  return textBlock.text;
 }
