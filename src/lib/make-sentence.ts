@@ -9,7 +9,8 @@ export async function promptClaude(tiles: string[], prompt: string): Promise<str
     },
     body: JSON.stringify({
       model: 'claude-haiku-5-5',
-      max_tokens: 200,
+      max_tokens: 300,
+      thinking: { type: 'disabled' },
       system: prompt,
       messages: [{ role: 'user', content: `Tiles: ${tiles.join(', ')}` }],
     }),
