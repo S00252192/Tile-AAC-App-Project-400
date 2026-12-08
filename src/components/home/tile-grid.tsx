@@ -1,4 +1,4 @@
-import Tile from '@/components/tile';
+import Tile from '@/components/tiles/tile';
 import { defaultTiles } from '@/settings/tiles/default-tiles';
 import { TileCategory, tileColours, TileShape, TileStyles } from '@/types/tile';
 import { ScrollView } from 'react-native';

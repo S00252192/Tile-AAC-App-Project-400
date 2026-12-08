@@ -1,5 +1,5 @@
-import MicrophoneTile from '@/components/microphone-tile';
-import Tile from '@/components/tile';
+import MicrophoneTile from '@/components/tiles/microphone-tile';
+import Tile from '@/components/tiles/tile';
 import { systemTiles } from '@/settings/tiles/system-tiles';
 import { TileShape, TileStyles } from '@/types/tile';
 import { View } from 'react-native';
