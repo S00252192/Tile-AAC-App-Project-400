@@ -1,14 +1,8 @@
 import { TileShape } from '@/types/tile';
 
+const path = '../../../assets/tile_images/';
+
 export const systemTiles: TileShape[] = [
-  {
-    word: 'microphone',
-    image: require('../../../assets/tile_images/microphone.png'),
-    category: 'system',
-  },
-  {
-    word: 'settings',
-    image: require('../../../assets/tile_images/settings.png'),
-    category: 'system',
-  },
+  { word: 'microphone', image: require(`${path}microphone.png`), category: 'system' },
+  { word: 'settings', image: require(`${path}settings.png`), category: 'system' },
 ];
