@@ -1,5 +1,6 @@
 import { globalConfigs } from '@/settings/globalConfigs';
 import { addCustomTile } from '@/lib/make-custom-tile';
+import { CommonStyles } from '@/styles/shared';
 import { TileCategory, tileColours } from '@/types/tile';
 import { Picker } from '@react-native-picker/picker';
 import { useState } from 'react';
@@ -25,11 +26,9 @@ export default function Settings() {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: 'black' }}>
+    <SafeAreaView style={CommonStyles.darkScreen}>
       <ScrollView keyboardShouldPersistTaps="handled">
-        <Text style={{ color: 'white', fontSize: 24, textAlign: 'center', marginVertical: 20 }}>
-          Settings
-        </Text>
+        <Text style={[CommonStyles.title, styles.pageTitleSpacing]}>Settings</Text>
         <Button
           title={`One Word At A Time Mode: Currently ${oneWordAtATime ? 'On' : 'Off'}`}
           onPress={() => {
@@ -38,8 +37,8 @@ export default function Settings() {
           }}
           color={oneWordAtATime ? 'green' : 'red'}
         />
-        <View style={styles.divider} />
-        <Text style={{ color: 'white', fontSize: 24, textAlign: 'center' }}>Custom Tiles</Text>
+        <View style={dividerStyle} />
+        <Text style={CommonStyles.title}>Custom Tiles</Text>
         <Text style={styles.label}>Tile Name:</Text>
         <TextInput
           value={customTileName}
@@ -60,8 +59,8 @@ export default function Settings() {
           <Picker
             selectedValue={customTileCategory}
             onValueChange={setCustomTileCategory}
-            style={{ color: 'white' }}
-            itemStyle={{ color: 'white' }}
+            style={styles.pickerText}
+            itemStyle={styles.pickerText}
           >
             <Picker.Item label="Select a category" value="" />
             {(Object.keys(tileColours) as TileCategory[])
@@ -74,7 +73,7 @@ export default function Settings() {
         <View style={{ marginHorizontal: 20, marginTop: 20 }}>
           <Button title="Add Custom Tile" onPress={handleAddCustomTile} />
         </View>
-        <View style={styles.divider} />
+        <View style={dividerStyle} />
       </ScrollView>
     </SafeAreaView>
   );
@@ -89,5 +88,9 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     padding: 10,
   },
-  divider: { height: 2, backgroundColor: 'white', alignSelf: 'stretch', marginVertical: 25 },
+  pickerText: { color: 'white' },
+  pageTitleSpacing: { marginVertical: 20 },
+  dividerSpacing: { marginVertical: 25 },
 });
+
+const dividerStyle = [CommonStyles.divider, CommonStyles.dividerWhite, styles.dividerSpacing];

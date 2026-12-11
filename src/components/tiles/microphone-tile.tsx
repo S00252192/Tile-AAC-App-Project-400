@@ -1,6 +1,7 @@
 import { Image, Pressable, Text } from 'react-native';
 import * as Speech from 'expo-speech';
-import { TileShape, tileColours, TileStyles } from '@/types/tile';
+import { TileShape } from '@/types/tile';
+import { TileStyles, tileStyle } from '@/styles/shared';
 import { promptClaude } from '@/lib/make-sentence';
 
 const prompt =
@@ -17,7 +18,7 @@ export default function MicrophoneTile({
 }) {
   return (
     <Pressable
-      style={[TileStyles.tile, { backgroundColor: tileColours[tile.category] }]}
+      style={tileStyle(tile.category)}
       onPress={async () => {
         Speech.speak(
           await promptClaude(

@@ -1,5 +1,6 @@
 import SentenceStrip from '@/components/home/tile-top-row';
 import TileGrid from '@/components/home/tile-grid';
+import { CommonStyles } from '@/styles/shared';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
@@ -9,13 +10,13 @@ export default function HomeScreen() {
   const [currentSentence, setCurrentSentence] = useState<TileShape[]>([]);
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={CommonStyles.fill}>
       <SentenceStrip
         sentence={currentSentence}
         onSpoken={() => setCurrentSentence([])}
         onRemove={(index) => setCurrentSentence((prev) => prev.filter((_, i) => i !== index))}
       />
-      <View style={{ height: 2, backgroundColor: 'black', alignSelf: 'stretch' }} />
+      <View style={CommonStyles.divider} />
       <TileGrid onTilePress={(tile) => setCurrentSentence((prev) => [...prev, tile])} />
     </SafeAreaView>
   );

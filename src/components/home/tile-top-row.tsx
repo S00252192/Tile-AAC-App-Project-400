@@ -1,7 +1,8 @@
 import MicrophoneTile from '@/components/tiles/microphone-tile';
 import Tile from '@/components/tiles/tile';
 import { systemTiles } from '@/settings/tiles/system-tiles';
-import { TileShape, TileStyles } from '@/types/tile';
+import { TileStyles } from '@/styles/shared';
+import { TileShape } from '@/types/tile';
 import { View } from 'react-native';
 
 export default function SentenceStrip({

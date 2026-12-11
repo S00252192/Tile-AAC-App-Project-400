@@ -1,7 +1,8 @@
 import Tile from '@/components/tiles/tile';
 import { loadCustomTiles } from '@/lib/make-custom-tile';
 import { defaultTiles } from '@/settings/tiles/default-tiles';
-import { TileCategory, tileColours, TileShape, TileStyles } from '@/types/tile';
+import { TileStyles } from '@/styles/shared';
+import { TileCategory, tileColours, TileShape } from '@/types/tile';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView } from 'react-native';

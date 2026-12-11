@@ -4,6 +4,7 @@ import {
   GestureHandlerRootView,
   usePanGesture,
 } from 'react-native-gesture-handler';
+import { CommonStyles } from '@/styles/shared';
 
 export default function RootLayout() {
   const pathname = usePathname();
@@ -24,7 +25,7 @@ export default function RootLayout() {
   });
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <GestureHandlerRootView style={CommonStyles.fill}>
       <GestureDetector gesture={twoFingerDiagonalUp}>
         <Stack screenOptions={{ headerShown: false }} />
       </GestureDetector>
