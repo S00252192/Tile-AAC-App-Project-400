@@ -11,17 +11,24 @@ export default function Settings() {
   return (
     <SafeAreaView style={CommonStyles.darkScreen}>
       <ScrollView>
+        <View style={CommonStyles.buttonWrapper}>
+          <Button title="Back" onPress={() => router.back()} />
+        </View>
         <Text style={CommonStyles.title}>Settings</Text>
-        <Button
-          title={`One Word At A Time Mode: Currently ${oneWordAtATime ? 'On' : 'Off'}`}
-          onPress={() => {
-            globalConfigs.oneWordAtATime = !oneWordAtATime;
-            setOneWordAtATime(!oneWordAtATime);
-          }}
-          color={oneWordAtATime ? 'green' : 'red'}
-        />
+        <View style={CommonStyles.buttonWrapper}>
+          <Button
+            title={`One Word At A Time Mode: Currently ${oneWordAtATime ? 'On' : 'Off'}`}
+            onPress={() => {
+              globalConfigs.oneWordAtATime = !oneWordAtATime;
+              setOneWordAtATime(!oneWordAtATime);
+            }}
+            color={oneWordAtATime ? 'green' : 'red'}
+          />
+        </View>
         <View style={[CommonStyles.divider, CommonStyles.dividerWhite]} />
-        <Button title="Tile Settings" onPress={() => router.push('/tile-settings')} />
+        <View style={CommonStyles.buttonWrapper}>
+          <Button title="Tile Settings" onPress={() => router.push('/tile-settings')} />
+        </View>
       </ScrollView>
     </SafeAreaView>
   );

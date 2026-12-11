@@ -53,7 +53,7 @@ export default function TileSettings() {
   return (
     <SafeAreaView style={CommonStyles.darkScreen}>
       <ScrollView keyboardShouldPersistTaps="handled">
-        <View style={styles.buttonWrapper}>
+        <View style={CommonStyles.buttonWrapper}>
           <Button title="Back" onPress={() => router.back()} />
         </View>
         <Text style={CommonStyles.title}>Tile Settings</Text>
@@ -89,7 +89,7 @@ export default function TileSettings() {
               ))}
           </Picker>
         </View>
-        <View style={styles.buttonWrapper}>
+        <View style={CommonStyles.buttonWrapper}>
           <Button title="Add Custom Tile" onPress={handleAddCustomTile} />
         </View>
         <Text style={[styles.subtitle, styles.deleteSubtitleSpacing]}>Delete Custom Tiles</Text>
@@ -125,5 +125,4 @@ const styles = StyleSheet.create({
   subtitle: { color: 'white', fontSize: 20, textAlign: 'center', marginVertical: 10 },
   deleteSubtitleSpacing: { marginTop: 30 },
   pickerText: { color: 'white' },
-  buttonWrapper: { marginHorizontal: 20, marginTop: 20 },
 });
