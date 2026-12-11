@@ -1,28 +1,93 @@
 import { globalConfigs } from '@/settings/globalConfigs';
+import { addCustomTile } from '@/lib/make-custom-tile';
+import { TileCategory, tileColours } from '@/types/tile';
+import { Picker } from '@react-native-picker/picker';
 import { useState } from 'react';
-import { Button, Text, View } from 'react-native';
+import { Alert, Button, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function Settings() {
   const [oneWordAtATime, setOneWordAtATime] = useState(globalConfigs.oneWordAtATime);
+  const [customTileName, setCustomTileName] = useState('');
+  const [customTileImage, setCustomTileImage] = useState('');
+  const [customTileCategory, setCustomTileCategory] = useState('');
+
+  async function handleAddCustomTile() {
+    try {
+      const tile = await addCustomTile(customTileName, customTileImage, customTileCategory);
+      setCustomTileName('');
+      setCustomTileImage('');
+      setCustomTileCategory('');
+      Alert.alert('Tile Added', `Added "${tile.word}".`);
+    } catch (error) {
+      Alert.alert('Error', error instanceof Error ? error.message : 'Could not add tile.');
+    }
+  }
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: 'black' }}>
-      <Text style={{ color: 'white', fontSize: 24, textAlign: 'center', marginVertical: 20 }}>
-        Settings
-      </Text>
-      <Button
-        title={`One Word At A Time Mode: Currently ${oneWordAtATime ? 'On' : 'Off'}`}
-        onPress={() => {
-          globalConfigs.oneWordAtATime = !oneWordAtATime;
-          setOneWordAtATime(!oneWordAtATime);
-        }}
-        color={oneWordAtATime ? 'green' : 'red'}
-      />
-      <View style={{ height: 2, backgroundColor: 'white', alignSelf: 'stretch' }} />
-      <Text style={{ color: 'white', fontSize: 24, textAlign: 'center', marginVertical: 20 }}>
-        Custom Tiles
-      </Text>
+      <ScrollView keyboardShouldPersistTaps="handled">
+        <Text style={{ color: 'white', fontSize: 24, textAlign: 'center', marginVertical: 20 }}>
+          Settings
+        </Text>
+        <Button
+          title={`One Word At A Time Mode: Currently ${oneWordAtATime ? 'On' : 'Off'}`}
+          onPress={() => {
+            globalConfigs.oneWordAtATime = !oneWordAtATime;
+            setOneWordAtATime(!oneWordAtATime);
+          }}
+          color={oneWordAtATime ? 'green' : 'red'}
+        />
+        <View style={styles.divider} />
+        <Text style={{ color: 'white', fontSize: 24, textAlign: 'center' }}>Custom Tiles</Text>
+        <Text style={styles.label}>Tile Name:</Text>
+        <TextInput
+          value={customTileName}
+          onChangeText={setCustomTileName}
+          placeholder="Enter tile name"
+          style={styles.input}
+        />
+        <Text style={styles.label}>Tile Image:</Text>
+        <TextInput
+          value={customTileImage}
+          onChangeText={setCustomTileImage}
+          placeholder="Enter a word to find a picture (e.g. dog)"
+          autoCapitalize="none"
+          style={styles.input}
+        />
+        <Text style={styles.label}>Tile Category:</Text>
+        <View style={styles.input}>
+          <Picker
+            selectedValue={customTileCategory}
+            onValueChange={setCustomTileCategory}
+            style={{ color: 'white' }}
+            itemStyle={{ color: 'white' }}
+          >
+            <Picker.Item label="Select a category" value="" />
+            {(Object.keys(tileColours) as TileCategory[])
+              .filter((category) => category !== 'system')
+              .map((category) => (
+                <Picker.Item key={category} label={category} value={category} />
+              ))}
+          </Picker>
+        </View>
+        <View style={{ marginHorizontal: 20, marginTop: 20 }}>
+          <Button title="Add Custom Tile" onPress={handleAddCustomTile} />
+        </View>
+        <View style={styles.divider} />
+      </ScrollView>
     </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  label: { color: 'white', fontSize: 16, textAlign: 'center', marginVertical: 10 },
+  input: {
+    color: 'white',
+    borderWidth: 1,
+    borderColor: 'white',
+    marginHorizontal: 20,
+    padding: 10,
+  },
+  divider: { height: 2, backgroundColor: 'white', alignSelf: 'stretch', marginVertical: 25 },
+});

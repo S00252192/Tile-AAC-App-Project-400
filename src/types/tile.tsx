@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native';
 
 export type TileShape = {
   word: string;
-  image: number;
+  image: number | { uri: string };
   category: TileCategory;
 };
 
