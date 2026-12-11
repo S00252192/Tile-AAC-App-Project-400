@@ -4,9 +4,9 @@ import { StyleSheet } from 'react-native';
 export const CommonStyles = StyleSheet.create({
   fill: { flex: 1 },
   darkScreen: { flex: 1, backgroundColor: 'black' },
-  title: { color: 'white', fontSize: 24, textAlign: 'center' },
+  title: { color: 'white', fontSize: 24, textAlign: 'center', marginVertical: 20 },
   divider: { height: 2, alignSelf: 'stretch', backgroundColor: 'black' },
-  dividerWhite: { backgroundColor: 'white' },
+  dividerWhite: { backgroundColor: 'white', marginVertical: 25 },
 });
 
 export const TileStyles = StyleSheet.create({
