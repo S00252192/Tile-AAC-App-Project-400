@@ -17,7 +17,7 @@ export default function SentenceStrip({
   return (
     <View style={[TileStyles.grid, { minHeight: TileStyles.tile.height }]}>
       {sentence.map((tile, index) => (
-        <Tile key={index} tile={tile} inTopRow onPress={() => onRemove(index)} />
+        <Tile key={index} tile={tile} silent onPress={() => onRemove(index)} />
       ))}
       <View style={{ marginLeft: 'auto' }}>
         <MicrophoneTile tile={systemTiles[0]} sentence={sentence} onSpoken={onSpoken} />

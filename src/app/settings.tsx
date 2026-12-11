@@ -1,9 +1,10 @@
 import { globalConfigs } from '@/settings/globalConfigs';
-import { addCustomTile } from '@/lib/make-custom-tile';
-import { CommonStyles } from '@/styles/shared';
-import { TileCategory, tileColours } from '@/types/tile';
+import Tile from '@/components/tiles/tile';
+import { addCustomTile, deleteCustomTile, loadCustomTiles } from '@/lib/make-custom-tile';
+import { CommonStyles, TileStyles } from '@/styles/shared';
+import { TileCategory, tileColours, TileShape } from '@/types/tile';
 import { Picker } from '@react-native-picker/picker';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert, Button, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -12,6 +13,16 @@ export default function Settings() {
   const [customTileName, setCustomTileName] = useState('');
   const [customTileImage, setCustomTileImage] = useState('');
   const [customTileCategory, setCustomTileCategory] = useState('');
+  const [customTiles, setCustomTiles] = useState<TileShape[]>([]);
+
+  const refreshCustomTiles = () =>
+    loadCustomTiles()
+      .then(setCustomTiles)
+      .catch((error) => console.warn('Could not load custom tiles', error));
+
+  useEffect(() => {
+    refreshCustomTiles();
+  }, []);
 
   async function handleAddCustomTile() {
     try {
@@ -19,10 +30,25 @@ export default function Settings() {
       setCustomTileName('');
       setCustomTileImage('');
       setCustomTileCategory('');
+      refreshCustomTiles();
       Alert.alert('Tile Added', `Added "${tile.word}".`);
     } catch (error) {
       Alert.alert('Error', error instanceof Error ? error.message : 'Could not add tile.');
     }
+  }
+
+  function confirmDeleteCustomTile(index: number, word: string) {
+    Alert.alert('Delete tile', `Delete "${word}"?`, [
+      { text: 'No', style: 'cancel' },
+      {
+        text: 'Yes',
+        style: 'destructive',
+        onPress: () =>
+          deleteCustomTile(index)
+            .then(() => setCustomTiles((tiles) => tiles.filter((_, i) => i !== index)))
+            .catch(() => Alert.alert('Error', 'Could not delete tile.')),
+      },
+    ]);
   }
 
   return (
@@ -39,6 +65,7 @@ export default function Settings() {
         />
         <View style={dividerStyle} />
         <Text style={CommonStyles.title}>Custom Tiles</Text>
+        <Text style={styles.subtitle}>Create Custom Tiles</Text>
         <Text style={styles.label}>Tile Name:</Text>
         <TextInput
           value={customTileName}
@@ -73,6 +100,21 @@ export default function Settings() {
         <View style={{ marginHorizontal: 20, marginTop: 20 }}>
           <Button title="Add Custom Tile" onPress={handleAddCustomTile} />
         </View>
+        <Text style={[styles.subtitle, styles.deleteSubtitleSpacing]}>Delete Custom Tiles</Text>
+        {customTiles.length === 0 ? (
+          <Text style={styles.label}>No custom tiles yet.</Text>
+        ) : (
+          <View style={TileStyles.grid}>
+            {customTiles.map((tile, index) => (
+              <Tile
+                key={`${tile.word}-${index}`}
+                tile={tile}
+                silent
+                onPress={() => confirmDeleteCustomTile(index, tile.word)}
+              />
+            ))}
+          </View>
+        )}
         <View style={dividerStyle} />
       </ScrollView>
     </SafeAreaView>
@@ -88,6 +130,8 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     padding: 10,
   },
+  subtitle: { color: 'white', fontSize: 20, textAlign: 'center', marginVertical: 10 },
+  deleteSubtitleSpacing: { marginTop: 30 },
   pickerText: { color: 'white' },
   pageTitleSpacing: { marginVertical: 20 },
   dividerSpacing: { marginVertical: 25 },

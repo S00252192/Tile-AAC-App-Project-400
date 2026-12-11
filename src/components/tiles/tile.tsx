@@ -7,17 +7,17 @@ import { globalConfigs } from '@/settings/globalConfigs';
 export default function Tile({
   tile,
   onPress,
-  inTopRow = false,
+  silent = false,
 }: {
   tile: TileShape;
   onPress?: () => void;
-  inTopRow?: boolean;
+  silent?: boolean;
 }) {
   return (
     <Pressable
       style={tileStyle(tile.category)}
       onPress={() => {
-        if (!inTopRow && globalConfigs.oneWordAtATime) {
+        if (!silent && globalConfigs.oneWordAtATime) {
           Speech.speak(tile.word);
         }
         onPress?.();

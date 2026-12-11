@@ -14,6 +14,10 @@ async function loadStoredTiles(): Promise<StoredTile[]> {
   return text.trim() ? JSON.parse(text) : [];
 }
 
+function saveStoredTiles(tiles: StoredTile[]) {
+  return customTilesFile.write(JSON.stringify(tiles, null, 2));
+}
+
 function toTile(stored: StoredTile): TileShape {
   return { ...stored, image: { uri: new File(customImagesDir, stored.image).uri } };
 }
@@ -66,6 +70,18 @@ export async function addCustomTile(
   }
   const tile: StoredTile = { word: name, image: filename, category: tileCategory as TileCategory };
 
-  await customTilesFile.write(JSON.stringify([...tiles, tile], null, 2));
+  await saveStoredTiles([...tiles, tile]);
   return toTile(tile);
+}
+
+export async function deleteCustomTile(index: number): Promise<void> {
+  const savedTiles = await loadStoredTiles();
+  const [deletedTile] = savedTiles.splice(index, 1);
+  if (!deletedTile) return;
+
+  await saveStoredTiles(savedTiles);
+
+  const deletedTileImage = new File(customImagesDir, deletedTile.image);
+  const imageUsedByOtherTile = savedTiles.some((tile) => tile.image === deletedTile.image);
+  if (deletedTileImage.exists && !imageUsedByOtherTile) deletedTileImage.delete();
 }
