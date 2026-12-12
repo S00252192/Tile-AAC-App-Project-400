@@ -53,9 +53,6 @@ export default function TileSettings() {
   return (
     <SafeAreaView style={CommonStyles.darkScreen}>
       <ScrollView keyboardShouldPersistTaps="handled">
-        <View style={CommonStyles.buttonWrapper}>
-          <Button title="Back" onPress={() => router.back()} />
-        </View>
         <Text style={CommonStyles.title}>Tile Settings</Text>
         <Text style={styles.subtitle}>Create Custom Tiles</Text>
         <Text style={styles.label}>Tile Name:</Text>
@@ -109,6 +106,9 @@ export default function TileSettings() {
         )}
         <View style={[CommonStyles.divider, CommonStyles.dividerWhite]} />
       </ScrollView>
+      <View style={[CommonStyles.buttonWrapper, CommonStyles.bottomButton]}>
+        <Button title="Back" onPress={() => router.back()} />
+      </View>
     </SafeAreaView>
   );
 }

@@ -8,6 +8,7 @@ export const CommonStyles = StyleSheet.create({
   divider: { height: 2, alignSelf: 'stretch', backgroundColor: 'black' },
   dividerWhite: { backgroundColor: 'white', marginVertical: 25 },
   buttonWrapper: { marginHorizontal: 20, marginTop: 20 },
+  bottomButton: { marginBottom: 20 },
 });
 
 export const TileStyles = StyleSheet.create({

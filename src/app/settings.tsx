@@ -11,9 +11,6 @@ export default function Settings() {
   return (
     <SafeAreaView style={CommonStyles.darkScreen}>
       <ScrollView>
-        <View style={CommonStyles.buttonWrapper}>
-          <Button title="Back" onPress={() => router.back()} />
-        </View>
         <Text style={CommonStyles.title}>Settings</Text>
         <View style={CommonStyles.buttonWrapper}>
           <Button
@@ -30,6 +27,9 @@ export default function Settings() {
           <Button title="Tile Settings" onPress={() => router.push('/tile-settings')} />
         </View>
       </ScrollView>
+      <View style={[CommonStyles.buttonWrapper, CommonStyles.bottomButton]}>
+        <Button title="Back" onPress={() => router.back()} />
+      </View>
     </SafeAreaView>
   );
 }
